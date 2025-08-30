@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plot Generator</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        #error {
+            color: red;
+            display: none;
+        }
+        #status {
+            color: blue;
+            display: none;
+        }
+        .plot-container {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .plot {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .controls {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .control-group {
+            margin-bottom: 10px;
+            min-width: 200px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 5px;
+        }
+        input[type="color"] {
+            width: 50px;
+            height: 50px;
+            padding: 0;
+            border: none;
+        }
+        .edit-popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 20px;
+            border: 1px solid #ccc;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+        .edit-popup-content {
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Plot Generator</h1>
+    <input type="text" id="csvUrl" placeholder="Enter CSV URL" style="width: 300px;">
+    <button onclick="generatePlots()">Generate Plots</button>
+    <div id="status"></div>
+    <div id="error"></div>
+    <div id="plots"></div>
+    <div id="editPopup" class="edit-popup">
+        <div id="editPopupContent" class="edit-popup-content"></div>
+        <button onclick="closeEditPopup()">Close</button>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'https://amrakm--plotit-fakeapi-fastapi-app.modal.run';
+        let pollingInterval;
+        let plotsData = [];
+
+        async function generatePlots() {
+            const url = document.getElementById('csvUrl').value;
+            const errorDiv = document.getElementById('error');
+            const statusDiv = document.getElementById('status');
+            const plotsDiv = document.getElementById('plots');
+            
+            errorDiv.style.display = 'none';
+            statusDiv.style.display = 'block';
+            statusDiv.textContent = 'Processing...';
+            plotsDiv.innerHTML = '';
+
+            if (!url.endsWith('.csv')) {
+                errorDiv.textContent = 'Error: URL must end with .csv';
+                errorDiv.style.display = 'block';
+                statusDiv.style.display = 'none';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/generate-plots-request`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ url: url })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                const callId = data.call_id;
+
+                // Start polling for the result
+                pollingInterval = setInterval(() => pollStatus(callId), 2000);
+            } catch (error) {
+                errorDiv.textContent = `Error: ${error.message}`;
+                errorDiv.style.display = 'block';
+                statusDiv.style.display = 'none';
+                console.error(`Error: ${error.message}`);
+            }
+        }
+
+        async function pollStatus(callId) {
+            try {
+                const response = await fetch(`${API_BASE_URL}/get-plots/${callId}`);
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                if (data.plots && data.plots.length > 0) {
+                    clearInterval(pollingInterval);
+                    const statusDiv = document.getElementById('status');
+                    const plotsDiv = document.getElementById('plots');
+                    
+                    statusDiv.style.display = 'none';
+                    plotsDiv.innerHTML = ''; // Clear previous plots
+
+                    plotsData = data.plots;
+                    plotsData.forEach((plotData, index) => {
+                        const container = document.createElement('div');
+                        container.className = 'plot-container';
+                        
+                        const plotDiv = document.createElement('div');
+                        plotDiv.className = 'plot';
+                        plotDiv.id = `plot-${index}`;
+                        
+                        const editButton = document.createElement('button');
+                        editButton.textContent = 'Edit Plot';
+                        editButton.onclick = () => showEditPopup(index);
+                        
+                        container.appendChild(plotDiv);
+                        container.appendChild(editButton);
+                        plotsDiv.appendChild(container);
+
+                        Plotly.newPlot(plotDiv, plotData.plot.data, plotData.plot.layout);
+                    });
+                }
+            } catch (error) {
+                clearInterval(pollingInterval);
+                const errorDiv = document.getElementById('error');
+                const statusDiv = document.getElementById('status');
+                errorDiv.textContent = `Error: ${error.message}`;
+                errorDiv.style.display = 'block';
+                statusDiv.style.display = 'none';
+                console.error(`Error: ${error.message}`);
+            }
+        }
+
+        function showEditPopup(plotIndex) {
+            const popup = document.getElementById('editPopup');
+            const popupContent = document.getElementById('editPopupContent');
+            const plotData = plotsData[plotIndex].plot;
+
+            let html = `
+                <h3>Edit Plot</h3>
+                <div class="control-group">
+                    <label for="chart-title">Chart Title:</label>
+                    <input type="text" id="chart-title" value="${plotData.layout.title?.text || ''}">
+                </div>
+                <div class="control-group">
+                    <label for="x-axis-title">X-Axis Title:</label>
+                    <input type="text" id="x-axis-title" value="${plotData.layout.xaxis?.title?.text || ''}">
+                </div>
+                <div class="control-group">
+                    <label for="y-axis-title">Y-Axis Title:</label>
+                    <input type="text" id="y-axis-title" value="${plotData.layout.yaxis?.title?.text || ''}">
+                </div>
+                <div class="control-group">
+                    <label for="background-color">Background Color:</label>
+                    <input type="color" id="background-color" value="${plotData.layout.plot_bgcolor || '#ffffff'}">
+                </div>
+            `;
+
+            const chartType = plotData.data[0].type;
+
+            plotData.data.forEach((trace, traceIndex) => {
+                html += `
+                    <div class="control-group">
+                        <h4>${chartType.charAt(0).toUpperCase() + chartType.slice(1)} ${traceIndex + 1}</h4>
+                        <label for="trace-name-${traceIndex}">Name:</label>
+                        <input type="text" id="trace-name-${traceIndex}" value="${trace.name || ''}">
+                        <label for="trace-color-${traceIndex}">Color:</label>
+                        <input type="color" id="trace-color-${traceIndex}" value="${trace.marker?.color || trace.line?.color || '#1f77b4'}">
+                        <label for="trace-opacity-${traceIndex}">Opacity:</label>
+                        <input type="range" id="trace-opacity-${traceIndex}" min="0" max="1" step="0.1" value="${trace.opacity || 1}">
+                    </div>
+                `;
+
+                if (chartType === 'pie') {
+                    html += `
+                        <div class="control-group">
+                            <h4>Pie Chart Sections</h4>
+                    `;
+                    trace.labels.forEach((label, labelIndex) => {
+                        const color = trace.marker && trace.marker.colors && trace.marker.colors[labelIndex] ? trace.marker.colors[labelIndex] : '#1f77b4';
+                        html += `
+                            <div>
+                                <label for="pie-label-${traceIndex}-${labelIndex}">Section ${labelIndex + 1} Label:</label>
+                                <input type="text" id="pie-label-${traceIndex}-${labelIndex}" value="${label}">
+                                <label for="pie-value-${traceIndex}-${labelIndex}">Value:</label>
+                                <input type="number" id="pie-value-${traceIndex}-${labelIndex}" value="${trace.values[labelIndex]}">
+                                <label for="pie-color-${traceIndex}-${labelIndex}">Color:</label>
+                                <input type="color" id="pie-color-${traceIndex}-${labelIndex}" value="${color}">
+                            </div>
+                        `;
+                    });
+                    html += '</div>';
+                }
+            });
+
+            popupContent.innerHTML = html;
+            popup.style.display = 'block';
+
+            // Add event listeners
+            document.getElementById('chart-title').addEventListener('change', (e) => {
+                plotData.layout.title = { text: e.target.value };
+                updatePlot(plotIndex);
+            });
+
+            document.getElementById('x-axis-title').addEventListener('change', (e) => {
+                if (!plotData.layout.xaxis) plotData.layout.xaxis = {};
+                plotData.layout.xaxis.title = { text: e.target.value };
+                updatePlot(plotIndex);
+            });
+
+            document.getElementById('y-axis-title').addEventListener('change', (e) => {
+                if (!plotData.layout.yaxis) plotData.layout.yaxis = {};
+                plotData.layout.yaxis.title = { text: e.target.value };
+                updatePlot(plotIndex);
+            });
+
+            document.getElementById('background-color').addEventListener('change', (e) => {
+                plotData.layout.plot_bgcolor = e.target.value;
+                plotData.layout.paper_bgcolor = e.target.value;
+                updatePlot(plotIndex);
+            });
+
+            plotData.data.forEach((trace, traceIndex) => {
+                document.getElementById(`trace-name-${traceIndex}`).addEventListener('change', (e) => {
+                    trace.name = e.target.value;
+                    if (chartType === 'bar') {
+                        trace.text = trace.y.map(() => e.target.value);
+                        trace.textposition = 'auto';
+                    }
+                    updatePlot(plotIndex);
+                });
+
+                document.getElementById(`trace-color-${traceIndex}`).addEventListener('change', (e) => {
+                    if (chartType === 'scatter') {
+                        trace.line = { color: e.target.value };
+                    } else {
+                        trace.marker = { ...trace.marker, color: e.target.value };
+                    }
+                    updatePlot(plotIndex);
+                });
+
+                document.getElementById(`trace-opacity-${traceIndex}`).addEventListener('change', (e) => {
+                    trace.opacity = parseFloat(e.target.value);
+                    updatePlot(plotIndex);
+                });
+
+                if (chartType === 'pie') {
+                    trace.labels.forEach((label, labelIndex) => {
+                        document.getElementById(`pie-label-${traceIndex}-${labelIndex}`).addEventListener('change', (e) => {
+                            trace.labels[labelIndex] = e.target.value;
+                            updatePlot(plotIndex);
+                        });
+
+                        document.getElementById(`pie-value-${traceIndex}-${labelIndex}`).addEventListener('change', (e) => {
+                            trace.values[labelIndex] = parseFloat(e.target.value);
+                            updatePlot(plotIndex);
+                        });
+
+                        document.getElementById(`pie-color-${traceIndex}-${labelIndex}`).addEventListener('change', (e) => {
+                            if (!trace.marker) trace.marker = {};
+                            if (!trace.marker.colors) trace.marker.colors = [];
+                            trace.marker.colors[labelIndex] = e.target.value;
+                            updatePlot(plotIndex);
+                        });
+                    });
+                }
+            });
+        }
+
+        function closeEditPopup() {
+            document.getElementById('editPopup').style.display = 'none';
+        }
+
+        function updatePlot(plotIndex) {
+            const plotDiv = document.getElementById(`plot-${plotIndex}`);
+            const plotData = plotsData[plotIndex].plot;
+            Plotly.react(plotDiv, plotData.data, plotData.layout);
+        }
+    </script>
+</body>
+</html>

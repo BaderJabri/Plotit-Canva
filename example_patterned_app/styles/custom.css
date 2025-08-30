@@ -1,0 +1,859 @@
+@font-face {
+  font-family: "Lato";
+  src: url("assets/fonts/Lato/Lato-Regular.ttf") format("ttf");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("assets/fonts/Lato/Lato-Bold.ttf") format("ttf");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("assets/fonts/Open_Sans/OpenSans-Regular.ttf") format("ttf");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("assets/fonts/Open_Sans/OpenSans-Bold.ttf") format("ttf");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("assets/fonts/Roboto/Roboto-Regular.ttf") format("ttf");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("assets/fonts/Roboto/Roboto-Bold.ttf") format("ttf");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("../assets/fonts/PixelifySans-Regular.ttf") format("ttf");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("../assets/fonts/PixelifySans-Bold.ttf") format("ttf");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap")
+    format("ttf");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap")
+    format("ttf");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Raleway";
+  src: url("assets/fonts/Raleway/Raleway-Regular.ttf") format("ttf");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Raleway";
+  src: url("assets/fonts/Raleway/Raleway-Bold.ttf") format("ttf");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "CanvaSansRegular";
+  src: url("assets/fonts/CanvaSans-Regular.woff2") format("woff2"),
+    url("assets/fonts/CanvaSans-Regular.woff") format("woff"),
+    url("assets/fonts/CanvaSans-Regular.ttf") format("ttf");
+}
+
+@font-face {
+  font-family: "CanvaSansMedium";
+  src: url("assets/fonts/CanvaSans-Medium.woff2") format("woff2"),
+    url("assets/fonts/CanvaSans-Medium.woff") format("woff"),
+    url("assets/fonts/CanvaSans-Medium.ttf") format("ttf");
+}
+
+* {
+  font-family: "CanvaSansRegular", "Canva Sans", "Lato", "Open Sans", "Roboto",
+    "Pixelify Sans", "Montserrat", "Raleway", "Noto Sans Variable", "Noto Sans",
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif,
+    "Inter", sans-serif;
+  /*padding-left: 0!important;*/
+  /*color: var(--ui-kit-color-typography-primary);*/
+}
+
+body {
+  font-family: "CanvaSansRegular", "Canva Sans", "Montserrat Variable", "Lato",
+    "Open Sans", "Roboto", "Pixelify Sans", "Montserrat", "Raleway",
+    "Noto Sans Variable", "Noto Sans", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Helvetica, Arial, sans-serif, "Inter", sans-serif !important;
+}
+
+.Lato {
+  font-family: "Lato", sans-serif !important;
+}
+
+.pixelifySans {
+  font-family: "Pixelify Sans" !important;
+}
+
+.canvaSansRegular {
+  font-family: "CanvaSansRegular", "Canva Sans", sans-serif !important;
+}
+
+.canvaSansMedium {
+  font-family: "CanvaSansMedium", "Canva Sans", sans-serif !important;
+}
+
+/*Main screen tabs*/
+.main {
+  padding-top: 0;
+  /*background-color: var(--ui-kit-color-canvas)!important;*/
+  background-color: var(--ui-kit-color-surface) !important;
+  padding-left: var(--ui-kit-space-1) !important;
+}
+
+.mainWrapper {
+  user-select: none;
+  /*margin-bottom: 1.4rem;*/
+  position: relative;
+}
+
+.mainTabsWrapper {
+  display: flex;
+  flex-direction: column;
+  /*max-width: 97.5%;*/
+  text-align: center;
+  /*background-color: #252627;*/
+  /*background-color: var(--ui-kit-color-canvas)!important;*/
+  background-color: var(--ui-kit-color-surface) !important;
+  /*position: fixed;*/
+  /*width: 93%;*/
+  /*z-index: 99999999;*/
+}
+
+.mainTabsWrapperHeading {
+  /*padding-top: 1.5rem;*/
+  padding-bottom: 0.5rem;
+  width: 25%;
+  cursor: pointer;
+  z-index: 10;
+  transition: color 0.2s ease-in-out;
+}
+
+.mainTabsWrapperHeading:hover {
+  color: var(--ui-kit-color-typography-primary) !important;
+}
+
+.mainTabsWrapperHr {
+  position: absolute;
+  bottom: 1px;
+  left: 0;
+  width: 48.5%;
+}
+
+/*Accordion*/
+.accordion {
+  /*overflow: hidden;*/
+  transition: max-height 20s ease-in-out;
+  width: 100%;
+  /*background-color: var(--ui-kit-color-canvas)!important;*/
+  background-color: var(--ui-kit-color-surface) !important;
+  height: 0;
+}
+
+.accordionOpen {
+  max-height: 300px;
+}
+
+.accordionItem {
+  overflow: hidden;
+  transition: max-height 0.3s cubic-bezier(1, 0, 1, 0);
+  height: auto;
+  max-height: 9999px;
+  /*background-color: var(--ui-kit-color-canvas)!important;*/
+  background-color: var(--ui-kit-color-surface) !important;
+}
+
+.accordionItemCollapsed {
+  max-height: 0;
+  transition: max-height 0.35s cubic-bezier(0, 1, 0, 1);
+}
+
+.accordionTitle {
+  font-weight: 600;
+  cursor: pointer;
+  padding: 1.1rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 96%;
+}
+
+.center {
+  text-align: center;
+}
+
+.error {
+  color: #f00;
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-block: 1rem;
+}
+
+.progressBarWrapper {
+  text-align: center;
+  margin-top: 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 50vh;
+}
+
+.progressBarWrapperText {
+  font-size: 1.6rem;
+  line-height: 2.6rem;
+}
+
+.progressBarWrapperTextPrompt {
+  font-weight: 700;
+}
+
+.controlButtonsWrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-inline: auto;
+  padding-bottom: 1rem;
+  /*padding-block: 1rem;*/
+}
+
+.textAreaCustomWrapper {
+  border: 1px solid #565656;
+  transition: all ease 0.3s;
+  position: relative;
+  width: 100%;
+  height: 15.9rem;
+  /*background-color: #18191b;*/
+  /*background-color: var(--ui-kit-color-canvas);*/
+  background-color: var(--ui-kit-color-surface);
+  border-radius: 0.4rem;
+  margin-bottom: 2rem;
+}
+
+.textAreaCustomWrapper:hover {
+  border-color: #878889;
+}
+
+.textAreaCustom {
+  padding-left: 0.5rem;
+  padding-top: 0.2rem;
+  /*color: white;*/
+  outline: none;
+  box-shadow: none;
+  border: none;
+  /*background-color: var(--ui-kit-color-canvas)!important;*/
+  background-color: var(--ui-kit-color-surface) !important;
+}
+
+.textAreaCustom::placeholder {
+  color: #878889;
+}
+
+.textAreaCustom:focus {
+  border-color: rgba(139, 61, 255, 0.8);
+}
+
+.textAreaCustom:focus-within {
+  border-color: rgba(139, 61, 255, 0.8);
+}
+
+.tryExampleBtn {
+  width: calc(100% - 3rem);
+  margin: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  border-radius: 0.4rem;
+  /*background-color: #28292b;*/
+  background-color: var(--ui-kit-color-secondary);
+  /*color: #d1d1d1;*/
+  color: var(--ui-kit-color-typography-primary);
+  border-color: transparent;
+  cursor: pointer;
+  transition: background-color ease 0.3s;
+  padding-left: 12px !important;
+}
+
+.tryExampleBtn:hover {
+  /*background-color: #3a3b3d;*/
+  background-color: var(--ui-kit-color-secondary-hover);
+}
+
+.leftPadding {
+  padding-left: 12px !important;
+}
+
+.rangeInput {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.textArea {
+  display: block;
+  width: 97%;
+  border-radius: 4px;
+  resize: none;
+  height: 25%;
+  margin-bottom: 16px;
+  padding-left: 12px !important;
+}
+
+.textArea:focus-within {
+  outline: none;
+}
+
+.textInput::placeholder,
+.textArea::placeholder {
+  color: #878889;
+}
+
+.textAreaTryAgainBtn {
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  bottom: 1rem;
+  left: 0;
+  width: 100%;
+}
+
+*::-webkit-scrollbar,
+.removeScrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+*,
+.removeScrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/*Gallery tab*/
+
+.gallerySearchInputWrapper {
+  /*position: fixed;*/
+  /*background-color: #252627;*/
+  /*background-color: var(--ui-kit-color-canvas);*/
+  background-color: var(--ui-kit-color-surface);
+  width: 100%;
+  max-width: 100%;
+  /*padding-block: 1rem;*/
+  /*margin-top: -1rem;*/
+  /*height: 100%;*/
+}
+
+.gallerySearchInput {
+  width: 100%;
+  max-width: 91.8%;
+  padding: 1rem 0.5rem;
+  font-size: 1.5rem;
+  outline: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: all 0.1s ease-in-out;
+  height: 2rem;
+  /*background-color: #3b3b3b ;*/
+  /*background-color: var(--ui-kit-color-canvas);*/
+  background-color: var(--ui-kit-color-surface);
+  /*color: white;*/
+  padding-left: 27px !important;
+}
+
+.gallerySearchInput:hover {
+  border-color: #878889 !important;
+}
+
+.gallerySearchInput:focus-within {
+  border-color: rgba(139, 61, 255, 0.8) !important;
+}
+
+.galleryImagesOuterWrapper {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 1rem;
+  width: 100%;
+  margin-block: 1rem;
+  overflow: scroll;
+}
+
+.galleryImagesInnerWrapper {
+  width: 100%;
+  height: 100%;
+  max-height: 250px;
+}
+
+.galleryImage {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  cursor: pointer;
+  object-fit: cover;
+  max-height: 150px;
+}
+
+@media screen and (max-width: 768px) {
+  .galleryImage {
+    max-height: 20rem;
+  }
+}
+
+.galleryNotFound {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.8rem;
+  width: 97.5%;
+}
+
+.galleryNotFoundSearchTerm {
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 2.6rem;
+}
+
+/*Loading component*/
+.loadingWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 1.5rem;
+  padding-bottom: 1.2rem;
+  margin-right: 1rem;
+}
+
+/*Feedback*/
+.feedbackWrapper {
+  background-color: var(--ui-kit-color-neutral);
+  width: 101%;
+  border-radius: 4px;
+  margin-bottom: 1.3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.feedbackIconWrapper {
+  padding-left: 1rem !important;
+  margin-right: 1rem;
+}
+
+.feedbackIcon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.feedbackContentWrapper {
+  /*padding-block: 1rem;*/
+}
+
+.updatedWrapper {
+  padding-block: 0.5rem;
+}
+
+/*.updatedWrapper > p > a > span {*/
+/*    display: flex;*/
+/*}*/
+
+.alertLinkWrapper > a {
+  color: var(--ui-kit-color-typography-primary) !important;
+}
+
+.alertLinkWrapper > a:hover {
+  color: var(--ui-kit-color-typography-primary) !important;
+}
+
+.alertLinkWrapper > a > span > svg {
+  fill: var(--ui-kit-color-typography-primary) !important;
+}
+
+.alertLinkWrapper > a:hover > span > svg {
+  fill: var(--ui-kit-color-typography-primary) !important;
+}
+
+.feedbackContentWrapper > p > a {
+  font-weight: 400 !important;
+}
+
+.feedbackContentWrapper > p > a > span > svg,
+.updatedWrapper > p > a > span > svg {
+  fill: var(--ui-kit-color-typography-link) !important;
+}
+
+.feedbackContentWrapper > p > a:hover > span > svg,
+.updatedWrapper > p > a:hover > span > svg {
+  fill: var(--ui-kit-color-typography-link-hover) !important;
+}
+
+.modifiedFeedbackContentWrapper > p > a > span > svg {
+  /*fill: white;*/
+}
+
+.modifiedFeedbackContentWrapper {
+  line-height: 2.2rem !important;
+  margin-left: 0.4rem;
+}
+
+.modifiedFeedbackContentWrapper > p > a {
+  color: white;
+}
+
+.modifiedFeedbackContentWrapper > p > a:hover {
+  color: white !important;
+}
+
+.createTabButtons {
+  padding-inline: 2rem !important;
+  padding-block: 1rem;
+  border-radius: 4px;
+  margin: 0;
+  border: none;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  background-color: var(--ui-kit-color-secondary);
+  cursor: pointer;
+  transition: background-color 0.5s ease;
+}
+
+.createTabButtons:hover {
+  background-color: var(--ui-kit-color-secondary-hover);
+}
+
+.createTabButtons:disabled {
+  cursor: not-allowed;
+  background-color: var(--ui-kit-color-secondary);
+}
+
+.uploadImageButton {
+  padding-inline: 1.5rem !important;
+  cursor: pointer;
+}
+
+.createTabSmallButtons {
+  padding-inline: 0.2rem !important;
+}
+
+.createTabTinyButtons {
+  padding-inline: 1rem !important;
+  padding-block: 0.5rem !important;
+  margin-inline: 0.3rem !important;
+}
+
+.inputColor {
+  background-color: transparent;
+  appearance: auto;
+  inline-size: 70px;
+  block-size: 44px;
+  cursor: pointer;
+  box-sizing: border-box;
+  color: buttontext;
+  border: 0;
+  border-image: initial;
+  padding: 0;
+  margin-top: 0.7rem;
+}
+
+.inputNumber {
+  padding-block: 0.3rem;
+  padding-inline: 0.5rem;
+}
+
+.placementOptionsWrapper > div > div > div > button {
+  padding-inline: 1rem !important;
+}
+
+ul > li[aria-selected="true"] > button > span {
+  padding-inline: 1rem !important;
+}
+
+ul > li > button {
+  padding-inline: 1rem !important;
+}
+
+.coreCanvasMenuContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  padding-block: 4px;
+  padding-inline: 8px !important;
+  gap: 8px;
+  transform: translate(-50%, -50%);
+  height: 40px;
+}
+
+.coreFloatingCard {
+  background-color: white;
+  box-shadow: 0 0 0 1px rgba(64, 87, 109, 0.07),
+    0 2px 12px rgba(53, 71, 90, 0.2);
+  border-radius: 4px;
+}
+
+.coreCanvasMenuButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  margin-inline: 2px;
+}
+
+.coreCanvasMenuButton:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.coreCanvasActionMenuContainer {
+  background-color: white;
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  /*padding: 4px!important;*/
+  gap: 4px;
+  margin-top: 1.5rem;
+}
+
+.coreCanvasActionMenuButton {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 4px !important;
+  gap: 2px;
+  cursor: pointer;
+}
+
+.coreCanvasActionMenuButton:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.coreCanvasActionMenuButton[data-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.coreCanvasActionMenuButtonLabel {
+  padding-left: 8px;
+  font-size: 1.5rem;
+  text-wrap: nowrap;
+  color: black;
+  font-weight: 600;
+}
+
+.coreCanvasActionMenuButton > svg {
+  fill: black;
+}
+
+.sliderInput > div {
+  width: 100% !important;
+  margin-left: 1rem;
+}
+
+.customSegmentedControl div div {
+  padding-inline: 0.5rem !important;
+}
+
+.addToDesignTextWrapper button span {
+  /*color: var(--ui-kit-color-typography-primary);*/
+}
+
+.uploadImageText {
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--ui-kit-color-typography-secondary);
+}
+
+.errorMessageWrapper {
+  width: 100% !important;
+}
+
+.errorMessageWrapper div div div {
+  margin-left: 0.51rem;
+}
+
+.opacitySlider {
+  /*width: 100%;*/
+  /*display: flex;*/
+  /*flex-direction: column;*/
+  /*font-size: 12px;*/
+  /*padding: 4px;*/
+  padding-inline: 0.25rem !important;
+  padding-block: 0.25rem !important;
+}
+
+.transparencyLabel {
+  color: #333;
+  padding-block: 0.2rem;
+  cursor: default;
+  padding-left: 0.25rem !important;
+}
+
+.coreFloatingCard {
+  background-color: white;
+  box-shadow: 0 0 0 1px rgba(64, 87, 109, 0.07),
+    0 2px 12px rgba(53, 71, 90, 0.2);
+  border-radius: 4px;
+}
+
+.customOpacitySlider {
+  cursor: grab;
+}
+
+.coreCanvas {
+  width: 20px !important;
+}
+
+.customOpacityIcon {
+  mix-blend-mode: difference;
+}
+
+.createTabEditorPreview {
+  margin-top: 1rem;
+  height: 230px;
+  background: var(--ui-kit-color-page);
+  border: 2px dashed var(--ui-kit-color-border);
+  transition: 0.3s all ease-in-out;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.createTabEditorPreview:hover {
+  border-color: var(--ui-kit-color-border-hover);
+}
+
+.stylesWrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.styleElement {
+  position: relative;
+}
+
+.imageContainer {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ui-kit-border-radius); /* Ensure corners are rounded */
+}
+
+.styleImage {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform var(--ui-kit-hover-transition);
+  border-radius: var(--ui-kit-border-radius);
+  cursor: pointer;
+}
+
+.imageOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4); /* Semi-transparent overlay */
+  border-radius: 8px 8px 0 0; /* Round top corners */
+  opacity: 0; /* Initially hidden */
+  transition: opacity var(--ui-kit-hover-transition); /* Fade-in transition */
+}
+
+.styleElement:hover .imageOverlay {
+  opacity: 1; /* Show overlay on hover */
+}
+
+.styleElement:hover .styleImage {
+  /*transform: scale(1.1); !* Scale image on hover *!*/
+  border-radius: 8px;
+}
+
+.styleElement:hover .noneImage {
+  /*transform: scale(1.1); !* Scale image on hover *!*/
+  border-radius: 4px !important;
+}
+
+.styleElement:hover img {
+  /*transform: scale(1.1);*/
+  border-radius: 8px;
+}
+
+.styleElement:hover {
+  border-radius: 8px; /* Adjust border-radius on hover */
+}
+
+.styleNone:hover {
+  border-radius: 8px;
+}
+
+.upgradeForMoreLink p {
+  color: var(--ui-kit-color-typography-link);
+  text-decoration: underline;
+}
+
+.upgradeForMoreLink:hover p {
+  color: var(--ui-kit-color-typography-link-hover);
+}
+
+.upgradeForMoreLink:active p {
+  color: var(--ui-kit-color-typography-link-active);
+}
+
+.svgPremiumIcon svg {
+  margin-top: 0.3rem;
+  width: 13px;
+  height: 13px;
+}
+
+.seeAllBtn {
+  all: unset;
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  color: var(--ui-kit-color-typography-primary);
+}

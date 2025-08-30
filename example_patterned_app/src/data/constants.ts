@@ -1,0 +1,5 @@
+export const CONFIG = {
+  SNAPPING_ENABLED: false,
+  SNAPPING_DISTANCE: 10,
+  SNAPPING_GUIDELINES_COLOR: "rgba(255,0,241,1)",
+};

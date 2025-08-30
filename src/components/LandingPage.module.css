@@ -1,0 +1,31 @@
+.landingPage {
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: top;
+  justify-content: top;
+  padding: 15px;
+}
+
+.landingPageContent {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.landingPageFileInput {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.landingPageFileInfo {
+  font-size: 14px;
+  color: #999999;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.landingPageError {
+  color: #e74c3c;
+  margin-top: 10px;
+  text-align: center;
+}

@@ -1,0 +1,55 @@
+.coreCanvasActionMenuContainer {
+    background-color: white;
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    padding: 4px;
+    gap: 4px;
+}
+
+.coreFloatingCard {
+    background-color: white;
+    box-shadow: 0 0 0 1px rgba(64, 87, 109, 0.07),
+    0 2px 12px rgba(53, 71, 90, 0.2);
+    border-radius: 4px;
+}
+
+.coreCanvasActionMenuButton {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 2px;
+    gap: 2px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.coreCanvasActionMenuButton:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.coreCanvasActionMenuButton[data-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.coreCanvasActionMenuButton > svg {
+    fill: black;
+}
+
+.coreCanvasActionMenuButtonLabel {
+    padding-left: 8px;
+    font-size: 1.5rem;
+    text-wrap: nowrap;
+    color: black;
+    font-weight: 600;
+}
+
+/*.label {*/
+/*  padding-left: 8px;*/
+/*  font-size: 10px;*/
+/*  text-wrap: nowrap;*/
+/*}*/

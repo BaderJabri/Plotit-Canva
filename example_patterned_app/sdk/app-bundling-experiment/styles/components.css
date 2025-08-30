@@ -1,0 +1,4 @@
+.premiumCardContainer:hover .premiumBadge div > span::after {
+  content: "Pro";
+  padding-left: var(--ui-kit-space-050);
+}

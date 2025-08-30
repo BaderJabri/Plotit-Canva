@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" width="40" height="30" viewBox="0 0 29.47 20.25">
+  <defs>
+    <style>
+      .cls-1 {
+        font-family: MinionVariableConcept-Roman, 'Minion Variable Concept';
+        font-size: 8.28px;
+        font-variation-settings: 'wght' 400, 'opsz' 11;
+        fill: #000; /* Default fill color for light mode */
+      }
+
+      .cls-2 {
+        fill: none;
+        stroke: #000; /* Default stroke color for light mode */
+        stroke-miterlimit: 10;
+        stroke-width: .5px;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .cls-1 {
+          fill: #fff; /* Fill color for dark mode */
+        }
+        .cls-2 {
+          stroke: #fff; /* Stroke color for dark mode */
+        }
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <text class="cls-1" transform="translate(2.07 7.08) scale(1.11 1)"><tspan x="0" y="0">P</tspan></text>
+    <rect class="cls-2" x=".25" y=".25" width="8.64" height="8.64"/>
+    <text class="cls-1" transform="translate(2.07 17.24) scale(1.11 1)"><tspan x="0" y="0">P</tspan></text>
+    <rect class="cls-2" x=".25" y="10.41" width="8.64" height="8.64"/>
+    <text class="cls-1" transform="translate(12.24 7.08) scale(1.11 1)"><tspan x="0" y="0">P</tspan></text>
+    <rect class="cls-2" x="10.41" y=".25" width="8.64" height="8.64"/>
+    <text class="cls-1" transform="translate(12.24 17.24) scale(1.11 1)"><tspan x="0" y="0">P</tspan></text>
+    <rect class="cls-2" x="10.41" y="10.41" width="8.64" height="8.64"/>
+    <text class="cls-1" transform="translate(22.4 7.08) scale(1.11 1)"><tspan x="0" y="0">P</tspan></text>
+    <rect class="cls-2" x="20.58" y=".25" width="8.64" height="8.64"/>
+    <text class="cls-1" transform="translate(22.4 17.24) scale(1.11 1)"><tspan x="0" y="0">P</tspan></text>
+    <rect class="cls-2" x="20.58" y="10.41" width="8.64" height="8.64"/>
+  </g>
+</svg>

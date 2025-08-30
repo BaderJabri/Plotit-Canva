@@ -1,0 +1,62 @@
+open: Whether the Flyout should be rendered. boolean
+
+onRequestClose:when a user interacts with a Flyout in a way that should dismiss it For instance when clicking outside of the I Flyout This is where you would update the state of the Flyout to closed.
+Code: ( () => void)
+
+onCloseComplete: Called after the Flyout is closed. This is where you should call any effects that should run when the Flyout is closed, such as tracking the event via analytics.
+Code: ( () => void)
+
+placement: Placement of the Flyout around the trigger when rendering as a popover When rendering as a sheet, the content will always remain attached to the bottom of the viewport.
+Code:
+"auto"
+"bottom—end"
+"bottom—start"
+"start—center"
+"start—top"
+"start—bottom"
+"end—center"
+"end—top"
+"ena—bott 0m"
+"top—start"
+"top—center"
+"top-end"
+"bottom—center"
+
+width: Width of the j Flyout when rendering as a popover.
+When rendering as a sheet, the width will always match the available viewport width. 'trigger' will fit width to the provided trigger object.
+Code:
+"trigger"
+"16u"
+"32u"
+"40u"
+"45u"
+"52u"
+
+trigger: Trigger content for the Flyout. The trigger should be exclusively used for the interactive element that triggers the visibility of the Flyout The trigger will be rendered within the regular document flow, and will be used to determine the position of the Flyout 's surface when rendered as a popover, as such, you can also pass in an existing HTML element (or anything that resembles it) as reference to place the popover around it.
+Code:
+ReactNode
+ReferenceObject
+
+footer: Content to render within the footer of the Flyout.
+If provided, the footer will be rendered in a sticky container that remains at the bottom of the Flyout 's visible surface.
+Code:
+React-Node
+
+children: Content to render within the Flyout 's surface.
+Code:
+ReactNode
+
+
+title: Title of the I Flyout Sits above the main content in a header with a dividing line.
+string
+
+description: Description of the I Flyout appears below the title
+string
+
+headerStart: A decorator to show at the start of the Flyout header.
+Code:
+InputDecoration
+
+headerEnd: A decorator to show at the end of the Flyout header. If onRequestClose and a title is supplied, defaults to a CloseButton in sheet mode.
+Code:
+InputDecoration

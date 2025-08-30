@@ -1,0 +1,35 @@
+.coreCanvasMenuContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+  padding-block: 8px;
+  /*padding-inline: 8px !important;*/
+  gap: 8px;
+  transform: translate(-12%, -50%);
+  height: 40px;
+}
+
+.coreFloatingCard {
+  background-color: white;
+  box-shadow: 0 0 0 1px rgba(64, 87, 109, 0.07),
+    0 2px 12px rgba(53, 71, 90, 0.2);
+  border-radius: 4px;
+  z-index: 999999999999999999999999999999999999999999;
+}
+
+.coreCanvasMenuButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  margin-inline: 2px;
+  z-index: 999999999999999999999999999999999999999999;
+  padding: 12px;
+}
+
+.coreCanvasMenuButton:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}

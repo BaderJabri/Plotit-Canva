@@ -1,0 +1,65 @@
+/*Font weigh action*/
+
+.menuElementPropertiesWrapper {
+  background: var(--ui-kit-color-contrast);
+  padding: var(--ui-kit-space-1);
+  border-radius: var(--ui-kit-border-radius);
+}
+
+.actionWrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: var(--ui-kit-space-1);
+}
+
+.actionWrapper h3 {
+  padding: 0;
+  margin: 0;
+}
+
+.actionWrapperActions,
+.actionWrapperSelect {
+  display: flex;
+  column-gap: 1.25rem;
+  font-size: 1.25rem;
+}
+
+.actionWrapperActions span,
+.actionWrapperActions svg {
+  cursor: pointer;
+  padding: var(--ui-kit-space-1);
+  border-radius: var(--ui-kit-border-radius);
+  transition: var(--ui-kit-hover-transition);
+}
+
+.actionWrapperActions span:hover,
+.actionWrapperActions svg:hover {
+  background-color: var(--ui-kit-color-contrast-hover);
+}
+
+.actionWrapperActiveAction {
+  background: var(--ui-kit-color-contrast-active);
+}
+
+.actionWrapperActions button {
+  overflow: hidden;
+  max-width: 4rem;
+  max-height: 4rem;
+  width: 100%;
+}
+
+/*Span inside the color select*/
+.actionWrapperActions button span {
+  cursor: pointer;
+  padding: inherit;
+  border-radius: inherit;
+  transition: inherit;
+}
+
+.fontSizeInput {
+  cursor: inherit !important;
+  padding: inherit !important;
+  border-radius: inherit !important;
+  transition: inherit !important;
+}

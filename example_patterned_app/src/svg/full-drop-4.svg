@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" width="40" height="30" viewBox="0 0 29.38 19.65">
+  <defs>
+    <style>
+      .cls-1 {
+        font-family: Bahnschrift-Light, Bahnschrift;
+        font-size: 7.42px;
+        font-variation-settings: 'wght' 300, 'wdth' 100;
+        font-weight: 300;
+      }
+
+      .cls-2 {
+        fill: none;
+        stroke: #000;
+        stroke-miterlimit: 10;
+        stroke-width: .3px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .cls-1 {
+          fill: #fff; /* Fill color for dark mode */
+        }
+        .cls-2 {
+          stroke: #fff; /* Stroke color for dark mode */
+        }
+      }
+    </style>
+  </defs>
+  <text class="cls-1" transform="translate(2.07 7.64) scale(1.11 1)"><tspan x="0" y="0">P</tspan></text>
+  <rect class="cls-2" x=".15" y=".15" width="9.08" height="9.08"/>
+  <text class="cls-1" transform="translate(12.07 7.64) scale(1.11 1)"><tspan x="0" y="0">P</tspan></text>
+  <rect class="cls-2" x="10.15" y=".15" width="9.08" height="9.08"/>
+  <text class="cls-1" transform="translate(22.07 7.64) scale(1.11 1)"><tspan x="0" y="0">P</tspan></text>
+  <rect class="cls-2" x="20.15" y=".15" width="9.08" height="9.08"/>
+  <text class="cls-1" transform="translate(2.07 17.64) scale(1.11 1)"><tspan x="0" y="0">P</tspan></text>
+  <rect class="cls-2" x=".15" y="10.15" width="9.08" height="9.08"/>
+  <text class="cls-1" transform="translate(12.07 17.64) scale(1.11 1)"><tspan x="0" y="0">P</tspan></text>
+  <rect class="cls-2" x="10.15" y="10.15" width="9.08" height="9.08"/>
+  <text class="cls-1" transform="translate(22.07 17.64) scale(1.11 1)"><tspan x="0" y="0">P</tspan></text>
+  <rect class="cls-2" x="20.15" y="10.15" width="9.08" height="9.08"/>
+</svg>
